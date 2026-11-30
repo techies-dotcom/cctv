@@ -1,0 +1,41 @@
+# Template konfigurasi MediaMTX.
+# scripts/setup-mac.sh mengisi ${...} dari file .env lalu menyimpan hasilnya
+# di luar repo (~/Library/Application Support/cctv/mediamtx.yml).
+
+logLevel: info
+
+# Hanya protokol yang dibutuhkan browser yang dinyalakan.
+rtsp: no
+rtmp: no
+srt: no
+api: no
+metrics: no
+pprof: no
+playback: no
+
+# HLS (port 8888): paling cocok nanti saat diakses lewat Cloudflare Tunnel.
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+
+# WebRTC (port 8889): latensi paling rendah di jaringan kantor.
+webrtc: yes
+webrtcAddress: :8889
+
+# Hanya akun viewer yang boleh menonton. Tidak ada yang boleh publish.
+authMethod: internal
+authInternalUsers:
+  - user: '${VIEWER_USER}'
+    pass: '${VIEWER_PASS}'
+    ips: []
+    permissions:
+      - action: read
+        path:
+
+paths:
+  cam1:
+    source: '${CAMERA_URL}'
+    # Pakai TCP supaya stabil dan tidak ada gambar pecah.
+    rtspTransport: tcp
+    # Kamera baru dihubungi saat ada yang menonton.
+    sourceOnDemand: yes

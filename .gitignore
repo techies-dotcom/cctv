@@ -1,0 +1,4 @@
+# Rahasia lokal (password kamera, akun viewer) - JANGAN di-commit
+.env
+*.local.yml
+.DS_Store
