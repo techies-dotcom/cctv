@@ -31,6 +31,14 @@ authInternalUsers:
     permissions:
       - action: read
         path:
+  # Caddy (di Mac yang sama) meneruskan penonton dari internet setelah mereka
+  # login di Caddy, jadi permintaan dari localhost tidak ditanya password lagi.
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1']
+    permissions:
+      - action: read
+        path:
 
 paths:
   cam1:

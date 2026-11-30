@@ -1,0 +1,6 @@
+# Salin menjadi users.txt:  cp users.txt.example users.txt
+# Satu orang per baris: <nama> <password>  (dipisah spasi, tanpa spasi di dalam password)
+# users.txt tidak ikut ter-commit ke git. Setelah mengubahnya, jalankan lagi
+# ./scripts/setup-remote-mac.sh
+budi GantiPasswordBudi123
+sari GantiPasswordSari456

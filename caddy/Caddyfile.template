@@ -1,0 +1,32 @@
+# Template Caddy. scripts/setup-remote-mac.sh mengisi ${...} dan menyimpan
+# hasilnya di ~/Library/Application Support/cctv/Caddyfile (di luar repo).
+{
+	# Email untuk pemberitahuan sertifikat HTTPS dari Let's Encrypt.
+	email ${ACME_EMAIL}
+}
+
+${PUBLIC_HOST} {
+	# Login per orang. Daftar user ada di file users.txt (tidak masuk git).
+	basic_auth {
+		import "${USERS_FILE}"
+	}
+
+	# Teruskan ke stream HLS MediaMTX yang hanya dibuka di Mac ini.
+	reverse_proxy 127.0.0.1:8888 {
+		# Password penonton cukup diperiksa Caddy, tidak diteruskan ke MediaMTX.
+		header_up -Authorization
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	log {
+		output file "${LOG_DIR}/caddy-access.log" {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}

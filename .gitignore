@@ -2,3 +2,4 @@
 .env
 *.local.yml
 .DS_Store
+users.txt

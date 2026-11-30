@@ -4,9 +4,9 @@ Web app untuk melihat CCTV kantor dari luar jaringan kantor.
 
 | Langkah | Isi | Status |
 |---|---|---|
-| 1 | Server video (MediaMTX) di Mac kantor | **sedang dikerjakan** |
-| 2 | Web app: login per user, tampilan kamera | belum |
-| 3 | Akses dari luar lewat Cloudflare Tunnel + domain sendiri | belum |
+| 1 | Server video (MediaMTX) di Mac kantor | selesai |
+| 2 | Akses dari luar: port forwarding + DDNS + HTTPS dengan login per orang ([panduan](docs/akses-luar.md)) | **sedang dikerjakan** |
+| 3 | Web app sendiri (tampilan grid, admin user) | nanti, kalau dibutuhkan |
 | 4 | Pasang permanen dan uji dari luar kantor | belum |
 
 ## Langkah 1: server video di Mac kantor
