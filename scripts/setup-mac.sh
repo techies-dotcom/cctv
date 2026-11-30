@@ -26,6 +26,10 @@ fi
 case "$VIEWER_PASS" in ganti-*) echo "Ganti VIEWER_PASS di .env dengan password sendiri." >&2; exit 1;; esac
 
 # 2. Pasang MediaMTX lewat Homebrew
+# Cari Homebrew walau belum ada di PATH (Apple Silicon: /opt/homebrew, Intel: /usr/local)
+for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if ! command -v brew >/dev/null 2>&1 && [ -x "$b" ]; then eval "$("$b" shellenv)"; fi
+done
 if ! command -v brew >/dev/null 2>&1; then
   echo "Homebrew belum terpasang. Pasang dulu dari https://brew.sh lalu jalankan skrip ini lagi." >&2
   exit 1
