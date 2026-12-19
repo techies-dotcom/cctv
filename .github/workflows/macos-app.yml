@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Versi Swift
         run: swift --version
@@ -60,14 +60,14 @@ jobs:
         if: always()
         run: tail -n 40 "$RUNNER_TEMP/mediamtx.log" "$RUNNER_TEMP"/ff*.log || true
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: hasil-uji
           path: ${{ runner.temp }}/selftest
           if-no-files-found: ignore
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: CCTV-Viewer-macOS
           path: macos-app/dist/CCTV-Viewer.dmg

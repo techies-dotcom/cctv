@@ -2,12 +2,16 @@
 
 Web app untuk melihat CCTV kantor dari luar jaringan kantor.
 
+**Aplikasi MacBook (mirip XMEye VMS):** grid 1/4/9/16 kamera, otomatis pakai
+jalur kantor atau internet. Lihat [docs/aplikasi-mac.md](docs/aplikasi-mac.md).
+
 | Langkah | Isi | Status |
 |---|---|---|
 | 1 | Server video (MediaMTX) di Mac kantor | selesai |
 | 2 | Akses dari luar: port forwarding + DDNS + HTTPS dengan login per orang ([panduan](docs/akses-luar.md)) | **sedang dikerjakan** |
 | 3 | Web app sendiri (tampilan grid, admin user) | nanti, kalau dibutuhkan |
 | 4 | Pasang permanen dan uji dari luar kantor | belum |
+| - | Aplikasi MacBook CCTV Viewer ([panduan](docs/aplikasi-mac.md)) | siap dicoba |
 
 ## Langkah 1: server video di Mac kantor
 
