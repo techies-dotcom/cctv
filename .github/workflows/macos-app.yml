@@ -1,0 +1,36 @@
+name: Aplikasi Mac
+
+on:
+  push:
+    paths:
+      - "macos-app/**"
+      - ".github/workflows/macos-app.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versi Swift
+        run: swift --version
+
+      - name: Build aplikasi (Intel + Apple Silicon)
+        working-directory: macos-app
+        env:
+          UNIVERSAL: "1"
+          DMG: "1"
+        run: ./scripts/build-app.sh
+
+      - name: Cek hasil
+        working-directory: macos-app
+        run: |
+          lipo -info "dist/CCTV Viewer.app/Contents/MacOS/CCTVViewer"
+          codesign --verify --verbose "dist/CCTV Viewer.app"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CCTV-Viewer-macOS
+          path: macos-app/dist/CCTV-Viewer.dmg
+          if-no-files-found: error
