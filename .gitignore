@@ -3,3 +3,7 @@
 *.local.yml
 .DS_Store
 users.txt
+
+# Hasil build aplikasi Mac
+macos-app/.build/
+macos-app/dist/

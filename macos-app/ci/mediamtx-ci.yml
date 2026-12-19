@@ -1,0 +1,27 @@
+# Konfigurasi MediaMTX khusus uji otomatis di GitHub Actions.
+logLevel: info
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+rtmp: no
+srt: no
+webrtc: no
+api: no
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+authInternalUsers:
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1']
+    permissions:
+      - action: publish
+        path:
+  - user: tester
+    pass: rahasia123
+    ips: []
+    permissions:
+      - action: read
+        path:
+paths:
+  all_others:
