@@ -38,6 +38,7 @@ struct ContentView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: store.toast)
+        .task { await SelfTest.runIfRequested(store) }
     }
 
     @ToolbarContentBuilder

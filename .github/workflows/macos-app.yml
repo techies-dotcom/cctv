@@ -29,6 +29,44 @@ jobs:
           lipo -info "dist/CCTV Viewer.app/Contents/MacOS/CCTVViewer"
           codesign --verify --verbose "dist/CCTV Viewer.app"
 
+      - name: Siapkan server uji (MediaMTX + kamera palsu ffmpeg)
+        run: |
+          brew install mediamtx ffmpeg
+          mediamtx macos-app/ci/mediamtx-ci.yml > "$RUNNER_TEMP/mediamtx.log" 2>&1 &
+          sleep 3
+          ffmpeg -nostdin -loglevel error -re -f lavfi -i testsrc2=size=1280x720:rate=25 \
+            -c:v libx264 -preset veryfast -tune zerolatency -g 25 -pix_fmt yuv420p \
+            -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam1 > "$RUNNER_TEMP/ff1.log" 2>&1 &
+          ffmpeg -nostdin -loglevel error -re -f lavfi -i testsrc2=size=1280x720:rate=25 \
+            -c:v libx265 -preset veryfast -tune zerolatency -g 25 -pix_fmt yuv420p -tag:v hvc1 \
+            -f rtsp -rtsp_transport tcp rtsp://127.0.0.1:8554/cam2 > "$RUNNER_TEMP/ff2.log" 2>&1 &
+          sleep 8
+          echo "Tanpa login (harus 401):"; curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8888/cam1/index.m3u8
+          echo "Dengan login:"; curl -s -u tester:rahasia123 http://127.0.0.1:8888/cam1/index.m3u8 | head -5
+
+      - name: Uji aplikasi memutar stream (login, pindah alamat, gambar tidak hitam)
+        run: |
+          CONF_DIR="$HOME/Library/Application Support/CCTVViewer"
+          mkdir -p "$CONF_DIR"
+          cp macos-app/ci/config-ci.json "$CONF_DIR/config.json"
+          export CCTV_SELFTEST_OUT="$RUNNER_TEMP/selftest" CCTV_SELFTEST_PASS=rahasia123 CCTV_SELFTEST_WAIT=25
+          "macos-app/dist/CCTV Viewer.app/Contents/MacOS/CCTVViewer" &
+          APP_PID=$!
+          for i in $(seq 1 60); do kill -0 $APP_PID 2>/dev/null || break; sleep 1; done
+          kill $APP_PID 2>/dev/null || true
+          python3 macos-app/ci/check-selftest.py "$RUNNER_TEMP/selftest/status.json"
+
+      - name: Log server uji
+        if: always()
+        run: tail -n 40 "$RUNNER_TEMP/mediamtx.log" "$RUNNER_TEMP"/ff*.log || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hasil-uji
+          path: ${{ runner.temp }}/selftest
+          if-no-files-found: ignore
+
       - uses: actions/upload-artifact@v4
         with:
           name: CCTV-Viewer-macOS

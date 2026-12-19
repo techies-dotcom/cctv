@@ -38,6 +38,7 @@ final class AppStore: ObservableObject {
 
     init() {
         load()
+        SelfTest.preparePasswords(self)
         playVisibleTiles()
     }
 
